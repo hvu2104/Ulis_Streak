@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Thử thách gia đình 7 ngày - Kết nối các thành viên trong gia đình qua các hoạt động ý nghĩa mỗi ngày." />
+  <title>Thử Thách 7 Ngày Gắn Kết | U Homespace</title>
+
+  <!-- Google Fonts: Inter + Quicksand -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css?v=2" />
+</head>
+<body>
+
+  <!-- ========== CONFETTI CANVAS ========== -->
+  <!-- Canvas để vẽ hiệu ứng pháo giấy khi hoàn thành ngày 7 -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ========== PET WIDGET NỔI ========== -->
+  <!-- Con thú cưng hiển thị trạng thái streak, nổi ở góc phải màn hình -->
+  <div class="pet-widget" id="pet-widget" title="Người bạn đồng hành của bạn!">
+    <!-- Bong bóng chat tooltip -->
+    <div class="pet-bubble" id="pet-bubble">Cố lên! 💪</div>
+    <!-- Ảnh pet — src được cập nhật bằng JS -->
+    <img
+      id="pet-img"
+      class="pet-img"
+      src=""
+      alt="Người bạn đồng hành"
+      draggable="false"
+    />
+    <!-- Nhãn streak nhỏ bên dưới ảnh -->
+    <div class="pet-streak-label" id="pet-streak-label">🔥 0 ngày</div>
+  </div>
+
+  <!-- ========== WRAPPER CHÍNH ========== -->
+  <div class="app-wrapper">
+
+    <!-- ---- HEADER ---- -->
+    <header class="app-header">
+      <div class="header-logo">
+        <span class="logo-icon">🏠</span>
+        <span class="logo-text">U <strong>Homespace</strong></span>
+      </div>
+
+      <!-- Khu vực hiển thị Streak (chuỗi ngày liên tiếp) -->
+      <div class="streak-badge" id="streak-badge" title="Chuỗi ngày liên tiếp của bạn">
+        <span class="streak-fire">🔥</span>
+        <span class="streak-count" id="streak-count">0</span>
+        <span class="streak-label">ngày</span>
+      </div>
+    </header>
+
+    <!-- ---- TAB NAVIGATION ---- -->
+    <nav class="app-tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-challenge')" id="btn-tab-challenge">🎯 Thử Thách 7 Ngày</button>
+      <button class="tab-btn" onclick="switchTab('tab-emotion')" id="btn-tab-emotion">❤️ Bản Đồ Cảm Xúc</button>
+    </nav>
+
+    <!-- ==== TAB: THỬ THÁCH 7 NGÀY ==== -->
+    <div id="tab-challenge" class="tab-content active">
+
+      <!-- ---- HERO SECTION ---- -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <p class="hero-eyebrow">✨ Gắn kết gia đình</p>
+        <h1 class="hero-title">Thử Thách <br /><span class="highlight">7 Ngày</span> Yêu Thương</h1>
+        <p class="hero-subtitle">Mỗi ngày một hành động nhỏ — tạo nên sợi dây kết nối bền vững cho gia đình bạn.</p>
+      </div>
+
+      <!-- Điểm tích lũy tổng -->
+      <div class="points-display" id="points-display">
+        <div class="points-inner">
+          <span class="points-value" id="total-points">0</span>
+          <span class="points-unit">điểm</span>
+        </div>
+        <p class="points-label">Tích lũy</p>
+      </div>
+    </section>
+
+    <!-- ---- PROGRESS BAR ---- -->
+    <section class="progress-section">
+      <div class="progress-header">
+        <span class="progress-title">Tiến độ thử thách</span>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+        <!-- Các điểm mốc trên thanh progress -->
+        <div class="progress-milestones">
+          <div class="milestone" style="left: calc(1/7 * 100%)" title="Ngày 1"></div>
+          <div class="milestone" style="left: calc(4/7 * 100%)" title="Ngày 4 – Huy hiệu Đồng"></div>
+          <div class="milestone" style="left: 100%" title="Ngày 7 – Huy hiệu Vàng"></div>
+        </div>
+      </div>
+      <div class="progress-days">
+        <span>Ngày 1</span><span>Ngày 4</span><span>Ngày 7</span>
+      </div>
+    </section>
+
+    <!-- ---- BADGES (HUY HIỆU) ---- -->
+    <section class="badges-section">
+      <h2 class="section-title">🏅 Thành tích</h2>
+      <div class="badges-grid" id="badges-grid">
+
+        <!-- Badge Ngày 1 -->
+        <div class="badge-card" id="badge-1" data-required="1">
+          <div class="badge-icon">🌱</div>
+          <div class="badge-info">
+            <p class="badge-name">Mầm Xanh</p>
+            <p class="badge-desc">Hoàn thành ngày đầu tiên</p>
+          </div>
+          <div class="badge-lock">🔒</div>
+        </div>
+
+        <!-- Badge Ngày 4 -->
+        <div class="badge-card" id="badge-4" data-required="4">
+          <div class="badge-icon">🌻</div>
+          <div class="badge-info">
+            <p class="badge-name">Hướng Dương</p>
+            <p class="badge-desc">Kiên trì 4 ngày liên tiếp</p>
+          </div>
+          <div class="badge-lock">🔒</div>
+        </div>
+
+        <!-- Badge Ngày 7 -->
+        <div class="badge-card" id="badge-7" data-required="7">
+          <div class="badge-icon">🏆</div>
+          <div class="badge-info">
+            <p class="badge-name">Gia Đình Vàng</p>
+            <p class="badge-desc">Chinh phục toàn bộ 7 ngày!</p>
+          </div>
+          <div class="badge-lock">🔒</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---- DANH SÁCH NHIỆM VỤ 7 NGÀY ---- -->
+    <section class="tasks-section">
+      <h2 class="section-title">📅 Lộ trình 7 ngày</h2>
+      <div class="tasks-grid" id="tasks-grid">
+        <!-- Các card ngày sẽ được render bằng JavaScript -->
+      </div>
+    </section>
+    </div> <!-- end #tab-challenge -->
+
+    <!-- ==== TAB: BẢN ĐỒ CẢM XÚC ==== -->
+    <div id="tab-emotion" class="tab-content">
+      <section class="emotion-section">
+        <div class="emotion-header">
+          <h2 class="section-title">❤️ Bản Đồ Cảm Xúc</h2>
+          <p class="emotion-subtitle">Thấu hiểu cảm xúc của nhau mỗi ngày để thêm gắn kết.</p>
+        </div>
+
+        <!-- Form nhập cảm xúc -->
+        <div class="emotion-form-card">
+          <h3 class="emotion-form-title">Hôm nay bạn cảm thấy thế nào?</h3>
+          <form id="emotion-form" onsubmit="submitEmotion(event)">
+            
+            <div class="form-group">
+              <label for="emotion-member">Tên của bạn:</label>
+              <div class="member-input-wrapper">
+                <input type="text" id="emotion-member" name="member" class="form-input" placeholder="VD: Bố, Mẹ, Tí, Tèo..." list="family-members" required>
+                <datalist id="family-members">
+                  <option value="Bố"></option>
+                  <option value="Mẹ"></option>
+                </datalist>
+              </div>
+              <label class="anonymous-checkbox">
+                <input type="checkbox" id="emotion-anonymous" name="isAnonymous">
+                🕵️ Ẩn danh (Ghi chú bảo mật)
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label>Cảm xúc chính:</label>
+              <div class="radio-group emotions">
+                <label><input type="radio" name="emotion" value="vui" required> 😊 Vui vẻ</label>
+                <label><input type="radio" name="emotion" value="binh_thuong"> 😐 Bình thường</label>
+                <label><input type="radio" name="emotion" value="met_moi"> 😫 Mệt mỏi</label>
+                <label><input type="radio" name="emotion" value="tuc_gian"> 😠 Tức giận</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Mức độ:</label>
+              <div class="radio-group intensities">
+                <label><input type="radio" name="intensity" value="nhe" required> Nhẹ</label>
+                <label><input type="radio" name="intensity" value="trung_binh"> Trung bình</label>
+                <label><input type="radio" name="intensity" value="manh"> Mạnh</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Ghi chú (Tùy chọn):</label>
+              <input type="text" id="emotion-note" class="form-input" placeholder="Ví dụ: Hôm nay công việc hơi áp lực...">
+            </div>
+
+            <button type="submit" class="btn-primary">Lưu Cảm Xúc</button>
+          </form>
+        </div>
+
+        <!-- Timeline Bản Đồ Cảm Xúc -->
+        <div class="emotion-timeline-container">
+          <h3 class="emotion-timeline-title">Lịch sử Cảm Xúc (14 ngày gần nhất)</h3>
+          
+          <div class="emotion-grid-wrapper">
+            <div class="emotion-grid" id="emotion-grid">
+              <!-- JS sẽ render lưới ở đây -->
+            </div>
+          </div>
+        </div>
+      </section>
+    </div> <!-- end #tab-emotion -->
+    <!-- ---- NÚT ĐẶT LẠI ---- -->
+    <section class="reset-section">
+      <button class="btn-reset" id="btn-reset" onclick="confirmReset()">
+        🔄 Bắt đầu lại từ đầu
+      </button>
+    </section>
+
+    <!-- ---- FOOTER ---- -->
+    <footer class="app-footer">
+      <p>Made with ❤️ by <strong>Nhóm 6</strong> · U Homespace © 2024</p>
+    </footer>
+
+  </div><!-- end .app-wrapper -->
+
+  <!-- ========== MODAL HOÀN THÀNH ========== -->
+  <!-- Modal hiện ra khi user bấm "Hoàn thành" một ngày -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-emoji" id="modal-emoji">🎉</div>
+      <h2 class="modal-title" id="modal-title">Tuyệt vời!</h2>
+      <p class="modal-body" id="modal-body">Bạn đã hoàn thành nhiệm vụ hôm nay.</p>
+      <p class="modal-points" id="modal-points">+10 điểm</p>
+      <button class="btn-primary modal-close" onclick="closeModal()">Tiếp tục 💪</button>
+    </div>
+  </div>
+
+  <!-- ========== MODAL CHI TIẾT CẢM XÚC ========== -->
+  <div class="modal-overlay" id="emotion-modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal-card emotion-modal-card" id="emotion-modal-card">
+      <div class="modal-emoji" id="emotion-modal-emoji">😐</div>
+      <h2 class="modal-title" id="emotion-modal-title">Tiêu đề</h2>
+      <p class="emotion-modal-subtitle" id="emotion-modal-subtitle">Trạng thái</p>
+      <div class="emotion-modal-note-box">
+        <p id="emotion-modal-note">Ghi chú...</p>
+      </div>
+      <button class="btn-primary modal-close" onclick="closeEmotionModal()">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Script chính -->
+  <script src="./app.js"></script>
+</body>
+</html>
